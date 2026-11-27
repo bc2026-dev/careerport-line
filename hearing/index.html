@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>求人紹介に必要な情報のご入力</title>
+  <style>
+    :root{--navy:#082650;--blue:#0879d9;--orange:#ed7900;--yellow:#f5aa00;--ink:#17243a;--muted:#68758a;--line:#dce4ed;--bg:#f4f8fc;--white:#fff;--ok:#087c65}
+    *{box-sizing:border-box} body{margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;background:linear-gradient(160deg,#eef8ff 0,#f7f9fc 42%,#fff8f0 100%);line-height:1.65}
+    button,input,select,textarea{font:inherit} .wrap{width:min(780px,100%);margin:auto;padding:32px 16px 80px}.brand{font-size:25px;font-weight:900;color:var(--navy);letter-spacing:.01em}.brand span{color:var(--orange)}
+    .hero{padding:28px 0 22px}.hero h1{font-size:clamp(27px,6vw,40px);line-height:1.3;margin:8px 0 12px;color:var(--navy)}.hero p{margin:0;color:var(--muted)}
+    .notice{margin-top:18px;padding:14px 16px;border-radius:12px;background:#fff;border-left:4px solid var(--orange);font-size:14px;box-shadow:0 5px 18px #28496b0c}
+    .progress{position:sticky;top:0;z-index:10;padding:10px 0;background:#f4f8fce8;backdrop-filter:blur(8px)}.bar{height:7px;border-radius:9px;background:#dde6ef;overflow:hidden}.bar>i{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--blue),var(--orange));transition:.25s}.progress small{display:block;margin-top:4px;text-align:right;color:var(--muted)}
+    section{background:var(--white);border:1px solid #e4eaf1;border-radius:18px;margin:18px 0;padding:24px;box-shadow:0 10px 35px #193b5c0c}h2{font-size:21px;color:var(--navy);margin:0 0 20px;padding-bottom:11px;border-bottom:1px solid var(--line)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.full{grid-column:1/-1}.field{display:flex;flex-direction:column;gap:7px}.field label,.legend{font-weight:700;font-size:15px}.req{font-size:11px;background:#fff0e6;color:#c84b00;border-radius:5px;padding:2px 6px;margin-left:6px}.hint{font-size:12px;color:var(--muted);font-weight:400}
+    input,select,textarea{width:100%;border:1px solid #cbd6e2;border-radius:10px;background:#fff;padding:12px 13px;color:var(--ink);outline:none}textarea{min-height:105px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #0879d915}.inline{display:flex;gap:10px;align-items:center}.inline>*{flex:1}
+    .radios{display:flex;flex-wrap:wrap;gap:8px}.radio{position:relative}.radio input{position:absolute;opacity:0;width:1px}.radio label{display:block;padding:9px 14px;border:1px solid #ccd7e3;border-radius:99px;cursor:pointer;background:#fff;font-weight:600}.radio input:checked+label{border-color:var(--blue);color:var(--blue);background:#edf7ff;box-shadow:inset 0 0 0 1px var(--blue)}
+    .job{border:1px solid #dce5ee;border-radius:13px;padding:17px;margin:12px 0;background:#fbfdff}.job-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.job-head strong{color:var(--navy)}.remove{border:0;background:none;color:#a23b30;cursor:pointer}.add{width:100%;padding:12px;border:1px dashed var(--blue);background:#eff8ff;color:var(--blue);border-radius:10px;font-weight:800;cursor:pointer}.count{font-size:13px;color:var(--muted);margin-top:8px;text-align:right}
+    .consent{display:flex;align-items:flex-start;gap:10px}.consent input{width:20px;height:20px;margin-top:3px}.submit{width:100%;border:0;border-radius:13px;padding:16px;background:linear-gradient(90deg,var(--navy),#08478b);color:#fff;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 9px 22px #0826502d}.submit:hover{filter:brightness(1.08)}.saved{text-align:center;color:var(--ok);font-size:13px;margin:10px 0}.message{display:none;margin-top:14px;padding:15px;border-radius:11px;background:#edf8f5;color:#086654}.message.warn{background:#fff5e9;color:#9b5107}
+    footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}@media(max-width:640px){.wrap{padding:20px 12px 60px}.grid{grid-template-columns:1fr}.full{grid-column:auto}section{padding:20px 16px}.inline{flex-direction:column;align-items:stretch}.hero{padding-top:18px}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand"><span>Career</span>Port</div>
+  <div class="hero"><h1>求人紹介に必要な情報を<br>お聞かせください</h1><p>ご希望に合う求人をお探しするためのフォームです。分かる範囲でご回答ください。</p><div class="notice">入力には約5〜10分かかります。途中までの内容は、この端末に自動保存されます。</div></div>
+  <div class="progress"><div class="bar"><i id="bar"></i></div><small id="progressText">入力状況 0%</small></div>
+  <form id="hearingForm">
+    <section><h2>基本情報</h2><div class="grid">
+      <div class="field"><label for="lastName">姓<span class="req">必須</span></label><input id="lastName" name="lastName" autocomplete="family-name" placeholder="例：山田" required></div>
+      <div class="field"><label for="firstName">名<span class="req">必須</span></label><input id="firstName" name="firstName" autocomplete="given-name" placeholder="例：太郎" required></div>
+      <div class="field"><label for="age">年齢<span class="req">必須</span></label><input id="age" name="age" type="number" min="18" max="99" inputmode="numeric" placeholder="例：45" required></div>
+      <div class="field"><label for="area">お住まいの都道府県<span class="req">必須</span></label><select id="area" name="area" required><option value="">選択してください</option><option>北海道</option><option>青森県</option><option>岩手県</option><option>宮城県</option><option>秋田県</option><option>山形県</option><option>福島県</option><option>茨城県</option><option>栃木県</option><option>群馬県</option><option>埼玉県</option><option>千葉県</option><option>東京都</option><option>神奈川県</option><option>新潟県</option><option>富山県</option><option>石川県</option><option>福井県</option><option>山梨県</option><option>長野県</option><option>岐阜県</option><option>静岡県</option><option>愛知県</option><option>三重県</option><option>滋賀県</option><option>京都府</option><option>大阪府</option><option>兵庫県</option><option>奈良県</option><option>和歌山県</option><option>鳥取県</option><option>島根県</option><option>岡山県</option><option>広島県</option><option>山口県</option><option>徳島県</option><option>香川県</option><option>愛媛県</option><option>高知県</option><option>福岡県</option><option>佐賀県</option><option>長崎県</option><option>熊本県</option><option>大分県</option><option>宮崎県</option><option>鹿児島県</option><option>沖縄県</option></select></div>
+      <div class="field full"><label for="desiredArea">希望勤務地・通勤可能範囲</label><textarea id="desiredArea" name="desiredArea" placeholder="例：関東であれば通勤可。転勤制度があれば全国でも可"></textarea></div>
+    </div></section>
+
+    <section><h2>現職・職歴</h2><p class="hint">正確な年月でなくても構いません。新しいものから順に、おおよその内容をご入力ください。</p><div id="jobs"></div><button type="button" class="add" id="addJob">＋ 職歴を追加する</button><div class="count" id="jobCount">経験社数：1社</div></section>
+
+    <section><h2>希望する仕事・働き方</h2><div class="grid">
+      <div class="field full"><label for="desiredJob">希望職種・仕事内容<span class="req">必須</span></label><textarea id="desiredJob" name="desiredJob" placeholder="例：リユース業界を第一志望。経験を活かせる仕事であれば他業界も検討可" required></textarea></div>
+      <div class="field"><span class="legend">出張の可否<span class="req">必須</span></span><div class="radios"><div class="radio"><input id="tripY" name="businessTrip" value="可" type="radio" required><label for="tripY">可</label></div><div class="radio"><input id="tripC" name="businessTrip" value="条件付きで可" type="radio"><label for="tripC">条件付き</label></div><div class="radio"><input id="tripN" name="businessTrip" value="不可" type="radio"><label for="tripN">不可</label></div></div></div>
+      <div class="field"><span class="legend">引っ越し・転勤の可否<span class="req">必須</span></span><div class="radios"><div class="radio"><input id="moveY" name="relocation" value="可" type="radio" required><label for="moveY">可</label></div><div class="radio"><input id="moveC" name="relocation" value="条件付きで可" type="radio"><label for="moveC">条件付き</label></div><div class="radio"><input id="moveN" name="relocation" value="不可" type="radio"><label for="moveN">不可</label></div></div></div>
+      <div class="field full"><label for="moveConditions">出張・引っ越しの条件<span class="req">必須</span></label><input id="moveConditions" name="moveConditions" placeholder="例：住宅補助があれば転勤可。特になければ「なし」" required></div>
+      <div class="field"><label for="currentIncome">現在の年収<span class="req">必須</span></label><div class="inline"><input id="currentIncome" name="currentIncome" type="number" min="0" inputmode="numeric" placeholder="300" required><span>万円</span></div></div>
+      <div class="field"><label>希望年収<span class="req">必須</span></label><div class="inline"><input name="desiredIncomeMin" type="number" min="0" inputmode="numeric" placeholder="350" required><span>〜</span><input name="desiredIncomeMax" type="number" min="0" inputmode="numeric" placeholder="400" required><span>万円</span></div></div>
+    </div></section>
+
+    <section><h2>現在の選考状況</h2><div class="grid"><div class="field full"><label for="selectionStatus">現在選考中の企業名・選考状況</label><textarea id="selectionStatus" name="selectionStatus" placeholder="例：株式会社〇〇（一次面接予定）、株式会社△△（書類選考中）。選考中の企業がなければ「なし」と入力してください"></textarea></div></div></section>
+
+    <section><h2>資格・学歴・書類</h2><div class="grid">
+      <div class="field"><label for="license">普通自動車運転免許<span class="req">必須</span></label><select id="license" name="driversLicense" required><option value="">選択してください</option><option>有</option><option>無</option><option>取得予定</option></select></div>
+      <div class="field"><label for="education">最終学歴<span class="req">必須</span></label><select id="education" name="education" required><option value="">選択してください</option><option>中卒</option><option>高卒</option><option>専門学校卒</option><option>短大・高専卒</option><option>大学卒</option><option>大学院卒</option><option>その他</option></select></div>
+      <div class="field full"><label for="qualifications">その他の資格<span class="req">必須</span></label><textarea id="qualifications" name="qualifications" placeholder="例：宅地建物取引士。なければ「なし」と入力してください" required></textarea></div>
+      <div class="field full"><label for="documents">応募書類の有無<span class="req">必須</span></label><select id="documents" name="documents" required><option value="">選択してください</option><option>履歴書・職務経歴書ともに有</option><option>履歴書のみ有</option><option>職務経歴書のみ有</option><option>どちらも無</option><option>分からない</option></select><span class="hint">履歴書や職務経歴書をお持ちの場合は、このフォームの回答後にLINEでお送りください。</span></div>
+    </div></section>
+
+    <section><h2>転職時期・その他</h2><div class="grid"><div class="field full"><label for="timing">希望する転職時期<span class="req">必須</span></label><select id="timing" name="timing" required><option value="">選択してください</option><option>すぐにでも</option><option>内定から1か月程度</option><option>3か月以内</option><option>6か月以内</option><option>時期未定</option></select></div><div class="field full"><label for="other">その他、求人を探すうえで伝えておきたいこと</label><textarea id="other" name="other" placeholder="自由にご入力ください"></textarea></div></div></section>
+
+    <section><label class="consent"><input name="consent" type="checkbox" required><span>入力内容を求人の検索・紹介および転職支援のために利用することに同意します。<span class="req">必須</span></span></label></section>
+    <div class="saved" id="saved">入力内容は自動保存されます</div><button type="submit" class="submit">入力内容を送信する</button><div class="message" id="message" role="status"></div>
+  </form>
+  <footer>CareerPort｜ご入力いただいた情報は転職支援の目的に限り利用します。</footer>
+</main>
+<template id="jobTemplate"><div class="job"><div class="job-head"><strong>職歴 <span class="jobNo"></span></strong><button type="button" class="remove">削除</button></div><div class="grid"><div class="field full"><label>会社名</label><input data-key="company" placeholder="例：株式会社〇〇（覚えている範囲で構いません）"></div><div class="field full"><label>業界<span class="req">必須</span></label><select data-key="industry" required><option value="">選択してください</option><option>IT・インターネット・通信</option><option>メーカー・製造</option><option>商社</option><option>小売・流通・リユース</option><option>人材・求人</option><option>広告・メディア</option><option>金融</option><option>保険</option><option>不動産</option><option>建築・建設</option><option>運輸・物流</option><option>自動車・機械</option><option>医療</option><option>福祉・介護</option><option>教育・保育</option><option>飲食</option><option>宿泊・レジャー</option><option>美容・ブライダル</option><option>警備・清掃</option><option>電気・ガス・インフラ</option><option>農林水産</option><option>官公庁・団体</option><option>その他・分からない</option></select></div><div class="field full"><label>在籍年数<span class="req">必須</span></label><div class="inline"><input data-key="durationYears" type="number" min="0" max="60" inputmode="numeric" placeholder="例：3" required><span>年</span><input data-key="durationMonths" type="number" min="0" max="11" inputmode="numeric" placeholder="例：6" required><span>か月くらい</span></div></div><div class="field full"><label>職種・主な仕事内容<span class="req">必須</span></label><textarea data-key="role" placeholder="例：法人営業／既存のお客様への提案" required></textarea></div></div></div></template>
+<script>
+  const FORM_API_URL = ''; // 次工程でGASのWebアプリURLを設定
+  const PREVIEW_MODE = true;
+  const form = document.querySelector('#hearingForm');
+  const jobs = document.querySelector('#jobs');
+  const token = new URLSearchParams(location.search).get('token') || '';
+  const storageKey = 'careerport_hearing_' + (token || 'guest');
+
+  function addJob(data = {}) {
+    const el = document.querySelector('#jobTemplate').content.firstElementChild.cloneNode(true);
+    el.querySelectorAll('[data-key]').forEach(x => { const v=data[x.dataset.key]; if(x.type==='checkbox') x.checked=!!v; else x.value=v||''; });
+    el.querySelector('.remove').addEventListener('click',()=>{ if(jobs.children.length>1){el.remove();renumber();saveDraft();} });
+    el.querySelectorAll('input,select,textarea').forEach(x=>{x.addEventListener('input',saveDraft);x.addEventListener('change',saveDraft)});
+    jobs.append(el); renumber();
+  }
+  function renumber(){[...jobs.children].forEach((x,i)=>x.querySelector('.jobNo').textContent=i+1);document.querySelector('#jobCount').textContent=`経験社数：${jobs.children.length}社`;}
+  function plainData(){const d=Object.fromEntries(new FormData(form).entries());delete d.consent;d.token=token;d.workHistory=[...jobs.children].map(j=>Object.fromEntries([...j.querySelectorAll('[data-key]')].map(x=>[x.dataset.key,x.type==='checkbox'?x.checked:x.value])));return d;}
+  function saveDraft(){localStorage.setItem(storageKey,JSON.stringify(plainData()));document.querySelector('#saved').textContent='下書きを保存しました';updateProgress();}
+  function restore(){let d;try{d=JSON.parse(localStorage.getItem(storageKey)||'null')}catch(e){} if(!d){addJob();return;} Object.entries(d).forEach(([k,v])=>{if(k==='workHistory'||k==='token')return;const els=form.elements[k];if(!els)return;if(els instanceof RadioNodeList){[...els].forEach(x=>x.checked=x.value===v)}else els.value=v||''});(d.workHistory?.length?d.workHistory:[{}]).forEach(addJob);}
+  function updateProgress(){const required=[...form.querySelectorAll('[required]')];const done=required.filter(x=>x.type==='checkbox'?x.checked:x.value.trim()).length;const pct=Math.round(done/required.length*100);document.querySelector('#bar').style.width=pct+'%';document.querySelector('#progressText').textContent=`入力状況 ${pct}%`;}
+  document.querySelector('#addJob').addEventListener('click',()=>{addJob();saveDraft()});form.addEventListener('input',saveDraft);form.addEventListener('change',saveDraft);
+  form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;const msg=document.querySelector('#message');const payload={kind:'careerport_hearing_submission',submittedAt:new Date().toISOString(),...plainData()};
+    if(PREVIEW_MODE||!FORM_API_URL){localStorage.setItem(storageKey+'_preview_submission',JSON.stringify(payload));msg.className='message warn';msg.style.display='block';msg.textContent='フォーム画面の入力確認は完了です。現在はプレビューのため、回答はまだ送信されていません。次工程で送信先を接続します。';msg.scrollIntoView({behavior:'smooth',block:'center'});return;}
+    try{const r=await fetch(FORM_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});if(!r.ok)throw new Error();localStorage.removeItem(storageKey);msg.className='message';msg.style.display='block';msg.textContent='送信が完了しました。ご回答ありがとうございます。';form.querySelector('.submit').disabled=true;}catch(err){msg.className='message warn';msg.style.display='block';msg.textContent='送信できませんでした。通信環境をご確認のうえ、もう一度お試しください。';}
+  });
+  restore();updateProgress();
+</script>
+</body>
+</html>
