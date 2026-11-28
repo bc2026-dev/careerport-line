@@ -63,8 +63,8 @@
 </main>
 <template id="jobTemplate"><div class="job"><div class="job-head"><strong>職歴 <span class="jobNo"></span></strong><button type="button" class="remove">削除</button></div><div class="grid"><div class="field full"><label>会社名</label><input data-key="company" placeholder="例：株式会社〇〇（覚えている範囲で構いません）"></div><div class="field full"><label>業界<span class="req">必須</span></label><select data-key="industry" required><option value="">選択してください</option><option>IT・インターネット・通信</option><option>メーカー・製造</option><option>商社</option><option>小売・流通・リユース</option><option>人材・求人</option><option>広告・メディア</option><option>金融</option><option>保険</option><option>不動産</option><option>建築・建設</option><option>運輸・物流</option><option>自動車・機械</option><option>医療</option><option>福祉・介護</option><option>教育・保育</option><option>飲食</option><option>宿泊・レジャー</option><option>美容・ブライダル</option><option>警備・清掃</option><option>電気・ガス・インフラ</option><option>農林水産</option><option>官公庁・団体</option><option>その他・分からない</option></select></div><div class="field full"><label>在籍年数<span class="req">必須</span></label><div class="inline"><input data-key="durationYears" type="number" min="0" max="60" inputmode="numeric" placeholder="例：3" required><span>年</span><input data-key="durationMonths" type="number" min="0" max="11" inputmode="numeric" placeholder="例：6" required><span>か月くらい</span></div></div><div class="field full"><label>職種・主な仕事内容<span class="req">必須</span></label><textarea data-key="role" placeholder="例：法人営業／既存のお客様への提案" required></textarea></div></div></div></template>
 <script>
-  const FORM_API_URL = ''; // 次工程でGASのWebアプリURLを設定
-  const PREVIEW_MODE = true;
+  const FORM_API_URL = 'https://script.google.com/macros/s/AKfycbzLFdRH8Vc8o653mWDSptWFHsPzNbmDRCTIDCCPzyxL144tLbpebbsh6WwFu1EZX72E/exec';
+  const PREVIEW_MODE = false;
   const form = document.querySelector('#hearingForm');
   const jobs = document.querySelector('#jobs');
   const token = new URLSearchParams(location.search).get('token') || '';
@@ -83,9 +83,12 @@
   function restore(){let d;try{d=JSON.parse(localStorage.getItem(storageKey)||'null')}catch(e){} if(!d){addJob();return;} Object.entries(d).forEach(([k,v])=>{if(k==='workHistory'||k==='token')return;const els=form.elements[k];if(!els)return;if(els instanceof RadioNodeList){[...els].forEach(x=>x.checked=x.value===v)}else els.value=v||''});(d.workHistory?.length?d.workHistory:[{}]).forEach(addJob);}
   function updateProgress(){const required=[...form.querySelectorAll('[required]')];const done=required.filter(x=>x.type==='checkbox'?x.checked:x.value.trim()).length;const pct=Math.round(done/required.length*100);document.querySelector('#bar').style.width=pct+'%';document.querySelector('#progressText').textContent=`入力状況 ${pct}%`;}
   document.querySelector('#addJob').addEventListener('click',()=>{addJob();saveDraft()});form.addEventListener('input',saveDraft);form.addEventListener('change',saveDraft);
-  form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;const msg=document.querySelector('#message');const payload={kind:'careerport_hearing_submission',submittedAt:new Date().toISOString(),...plainData()};
+  form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;const msg=document.querySelector('#message');const submitButton=form.querySelector('.submit');
+    if(!token){msg.className='message warn';msg.style.display='block';msg.textContent='フォームのURLを確認できませんでした。LINEに届いた最新のフォームURLから、もう一度お開きください。';msg.scrollIntoView({behavior:'smooth',block:'center'});return;}
+    const payload={kind:'careerport_hearing_submission',submittedAt:new Date().toISOString(),...plainData()};
     if(PREVIEW_MODE||!FORM_API_URL){localStorage.setItem(storageKey+'_preview_submission',JSON.stringify(payload));msg.className='message warn';msg.style.display='block';msg.textContent='フォーム画面の入力確認は完了です。現在はプレビューのため、回答はまだ送信されていません。次工程で送信先を接続します。';msg.scrollIntoView({behavior:'smooth',block:'center'});return;}
-    try{const r=await fetch(FORM_API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});if(!r.ok)throw new Error();localStorage.removeItem(storageKey);msg.className='message';msg.style.display='block';msg.textContent='送信が完了しました。ご回答ありがとうございます。';form.querySelector('.submit').disabled=true;}catch(err){msg.className='message warn';msg.style.display='block';msg.textContent='送信できませんでした。通信環境をご確認のうえ、もう一度お試しください。';}
+    submitButton.disabled=true;submitButton.textContent='送信中です…';
+    try{await fetch(FORM_API_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});localStorage.removeItem(storageKey);msg.className='message';msg.style.display='block';msg.textContent='送信が完了しました。ご回答ありがとうございます。';submitButton.textContent='送信済み';msg.scrollIntoView({behavior:'smooth',block:'center'});}catch(err){submitButton.disabled=false;submitButton.textContent='入力内容を送信する';msg.className='message warn';msg.style.display='block';msg.textContent='送信できませんでした。通信環境をご確認のうえ、もう一度お試しください。';msg.scrollIntoView({behavior:'smooth',block:'center'});}
   });
   restore();updateProgress();
 </script>
