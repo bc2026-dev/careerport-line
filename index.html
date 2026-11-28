@@ -11,17 +11,17 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="営業は環境の組み合わせで何通りにもなる。7つの質問から、自分に合う営業スタイルと求人の選択肢を確認できます。">
-  <meta property="og:title" content="SalesPort｜営業キャリアの選択肢">
-  <meta property="og:description" content="営業キャリアに、新しい行き先を。">
+  <meta name="description" content="CareerPortは、20代・30代を中心に就職・転職をサポートします。5つの質問から、これからのキャリアの希望を整理できます。">
+  <meta property="og:title" content="CareerPort｜若手キャリアに、新しい行き先を。">
+  <meta property="og:description" content="20代・30代の就職・転職をサポート。">
   <meta property="og:image" content="og.png">
-  <title>SalesPort｜営業キャリアの選択肢</title>
+  <title>CareerPort｜若手キャリアに、新しい行き先を。</title>
   <style>
     :root{--navy:#102c49;--blue:#147dba;--cyan:#35bfd0;--ink:#18324b}
     *{box-sizing:border-box}html{background:#eaf1f5;scroll-behavior:smooth}body{margin:0;color:var(--ink);background:#fff;font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}button,a{font:inherit}button{color:inherit}.page{width:min(100%,480px);min-height:100vh;margin:0 auto;overflow:hidden;background:#fff;box-shadow:0 0 32px rgba(17,48,74,.1)}
     .hero{position:relative;width:100%;line-height:0}.hero img{display:block;width:100%;height:auto}
     .check-area{position:relative;z-index:2;margin-top:-70px;padding:0 14px 46px}.check-card{min-height:424px;overflow:hidden;border:1px solid rgba(20,125,186,.12);border-radius:25px;background:rgba(255,255,255,.98);box-shadow:0 18px 40px rgba(19,67,98,.18)}.intro-block{padding:30px 22px 0;text-align:center;animation:appear .3s ease both}.intro-label{margin:0 0 8px;color:#1b94b0;font-size:10px;font-weight:900;letter-spacing:.15em}.intro-block h2{margin:0;color:var(--navy);font-size:20px;line-height:1.55;font-weight:900}.intro-description{margin:8px 0 0;color:#607b8b;font-size:11px;line-height:1.7}.intro-note{display:inline-block;margin-top:9px;padding:5px 9px;border-radius:999px;background:#edf8fb;color:#167b96;font-size:9px;font-weight:800}.check-head{padding:22px 22px 0}.step-line{display:flex;align-items:center;justify-content:space-between;color:#608299;font-size:11px;font-weight:800}.step-line span{color:#16819b}.step-line b{letter-spacing:.08em}.progress{height:5px;margin-top:10px;overflow:hidden;border-radius:20px;background:#e6f0f4}.progress span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width .3s ease}
-    .question-block{padding:25px 22px 23px;animation:appear .28s ease both}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.question-kicker,.result-label{margin:0 0 8px;color:#1b94b0;font-size:10px;font-weight:900;letter-spacing:.15em}.question-block h2{margin:0;color:var(--navy);font-size:21px;line-height:1.55;font-weight:900}.question-caption{margin:6px 0 17px;color:#718794;font-size:12px}.option-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.option-grid button{display:flex;align-items:center;justify-content:space-between;min-height:67px;padding:10px 10px 10px 13px;border:1.5px solid #d7e6ec;border-radius:13px;background:#fff;text-align:left;cursor:pointer;transition:.18s ease}.option-grid button:hover,.option-grid button:focus-visible{border-color:var(--cyan);background:#f1fbfd;transform:translateY(-1px);outline:none}.option-grid button span{font-size:12px;font-weight:750;line-height:1.45}.option-grid button i{display:grid;flex:0 0 24px;width:24px;height:24px;place-items:center;border-radius:50%;background:#edf8fb;color:#1189a5;font-size:21px;font-style:normal;line-height:1}.back-button,.restart-button{display:block;margin:15px auto 0;border:0;background:transparent;color:#6f8592;font-size:11px;text-decoration:underline;cursor:pointer}
+    .question-block{padding:25px 22px 23px;animation:appear .28s ease both}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.question-kicker,.result-label{margin:0 0 8px;color:#1b94b0;font-size:10px;font-weight:900;letter-spacing:.15em}.question-block h2{margin:0;color:var(--navy);font-size:21px;line-height:1.55;font-weight:900}.question-caption{margin:6px 0 17px;color:#718794;font-size:12px}.option-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.option-grid button{display:flex;align-items:center;justify-content:space-between;min-height:67px;padding:10px 10px 10px 13px;border:1.5px solid #d7e6ec;border-radius:13px;background:#fff;text-align:left;cursor:pointer;transition:.18s ease}.option-grid button:hover,.option-grid button:focus-visible,.option-grid button.selected{border-color:var(--cyan);background:#f1fbfd;transform:translateY(-1px);outline:none}.option-grid button span{font-size:12px;font-weight:750;line-height:1.45}.option-grid button i{display:grid;flex:0 0 24px;width:24px;height:24px;place-items:center;border-radius:50%;background:#edf8fb;color:#1189a5;font-size:21px;font-style:normal;line-height:1}.multiple-next{display:none;width:100%;min-height:54px;margin-top:14px;border:0;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#fff;font-size:14px;font-weight:900;cursor:pointer}.multiple-next:disabled{opacity:.45;cursor:not-allowed}.back-button,.restart-button{display:block;margin:15px auto 0;border:0;background:transparent;color:#6f8592;font-size:11px;text-decoration:underline;cursor:pointer}
     .result-block{display:none;padding:34px 21px 26px;text-align:center;animation:appear .35s ease both}.result-block h2{margin:0;color:var(--navy);font-size:23px;line-height:1.55;font-weight:750}.result-block h2 strong{color:#087f9e;font-weight:900}.result-block>p:not(.result-label){margin:13px 0 0;color:#537081;font-size:12px;line-height:1.85}.answer-summary{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:19px 0 21px}.answer-summary span{padding:6px 9px;border-radius:999px;background:#edf8fb;color:#167b96;font-size:10px;font-weight:800}.line-button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:61px;padding:12px 18px;border-radius:15px;background:linear-gradient(135deg,#13b955,#05a846);color:#fff;font-size:15px;font-weight:900;text-decoration:none;box-shadow:0 10px 22px rgba(7,168,70,.24)}.line-button span{padding:3px 5px;border-radius:4px;background:#fff;color:#08a748;font-size:11px}.line-button i{margin-left:2px;font-size:25px;font-style:normal}.result-block small{display:block;margin-top:10px;color:#6f8592;font-size:9px}
     footer{padding:35px 22px 31px;background:#fff;text-align:center}footer img{width:74px;height:52px;object-fit:cover;mix-blend-mode:multiply}footer p{margin:8px 0 15px;color:#536b79;font-size:11px;font-weight:700}footer nav{display:flex;justify-content:center;gap:13px}footer a{color:#71848f;font-size:9px}footer small{display:block;margin-top:18px;color:#9aaab3;font-size:8px}
     @media(max-width:350px){.question-block{padding-inline:17px}.option-grid button span{font-size:11px}}
@@ -29,36 +29,37 @@
 </head>
 <body>
 <main class="page">
-  <section class="hero" aria-label="営業キャリアに、新しい行き先を。">
-    <img src="careerport-line-fv.png" alt="営業キャリアに、新しい行き先を。">
+  <section class="hero" aria-label="若手キャリアに、新しい行き先を。">
+    <img src="careerport-fv.png" alt="若手キャリアに、新しい行き先を。">
   </section>
 
-  <section class="check-area" aria-label="営業キャリア選択肢チェック">
+  <section class="check-area" aria-label="キャリア希望チェック">
     <div class="check-card">
       <div id="questionArea">
         <div class="intro-block">
-          <p class="intro-label">SALES STYLE CHECK</p>
-          <h2>7つの質問から、あなたに合う<br>営業スタイルを整理できます。</h2>
+          <p class="intro-label">CAREER CHECK</p>
+          <h2>5つの質問から、これからの<br>キャリアの希望を整理できます。</h2>
           <span class="intro-note">直感に近いものを選ぶだけ。約1分で完了します。</span>
         </div>
         <div class="check-head">
-          <div class="step-line"><span>簡単1分</span><b id="stepNumber">1 / 7</b></div>
-          <div class="progress"><span id="progressBar" style="width:14.29%"></span></div>
+          <div class="step-line"><span>簡単1分</span><b id="stepNumber">1 / 5</b></div>
+          <div class="progress"><span id="progressBar" style="width:20%"></span></div>
         </div>
         <div class="question-block" id="questionBlock">
           <p class="question-kicker" id="questionKicker">QUESTION 1</p>
           <h2 id="questionTitle"></h2>
           <p class="question-caption" id="questionCaption"></p>
           <div class="option-grid" id="optionGrid"></div>
+          <button class="multiple-next" id="multipleNextButton" type="button" disabled>選択した内容で次へ</button>
           <button class="back-button" id="backButton" type="button" style="display:none">← 前の質問に戻る</button>
         </div>
       </div>
 
       <div class="result-block" id="resultBlock">
         <p class="result-label">ご回答ありがとうございました！⚓</p>
-        <h2>あなたの希望の環境が、<br><strong>明確になりましたね。</strong></h2>
+        <h2>これからのキャリアについて、<br><strong>希望が整理できました。</strong></h2>
         <div class="answer-summary" id="answerSummary"></div>
-        <a class="line-button" id="lineButton" href="https://lin.ee/Qye5J9U"><span>LINEで</span> 募集中の会社を見てみる <i>›</i></a>
+        <a class="line-button" id="lineButton" href="https://lin.ee/Qye5J9U"><span>LINEで</span> キャリアの選択肢を相談する <i>›</i></a>
         <small>無料・1分アンケート／転職時期が未定でも大丈夫です</small>
         <button class="restart-button" id="restartButton" type="button">最初からやり直す</button>
       </div>
@@ -73,21 +74,19 @@
 
 <script>
   /* ============================================================
-   * SalesPort 設定値
+   * CareerPort 設定値
    * META_PIXEL_ID は最終検証時にデータセットIDを入力します。
    * 空欄の間はMetaピクセルを読み込まず、イベントも送信しません。
    * ============================================================ */
-  const GAS_ENDPOINT = "https://script.google.com/macros/s/AKfycbzLFdRH8Vc8o653mWDSptWFHsPzNbmDRCTIDCCPzyxL144tLbpebbsh6WwFu1EZX72E/exec";
+  const GAS_ENDPOINT = "https://script.google.com/macros/s/AKfycbyOtZPu-LcgJAFOFzhRpmr_nmJ_N4IVHHiuMNEZxaNyLp4YtCqrtO8uJMItUbDTnfkLJg/exec";
   const LINE_FRIEND_URL = "https://lin.ee/Qye5J9U";
   const META_PIXEL_ID = "";
 
   const questions = [
-    {title:"今の営業で、一番変えたいことは？",caption:"直感に近いものを選んでください",options:["年収・評価","商材・お客様(法人/個人)","働き方","まだ分からない"]},
-    {title:"どんな顧客との関わり方が理想ですか？",caption:"一番近いものを選んでください",options:["多くのお客様と接点を持つ","一社一社と深く向き合う","両方をバランスよく","相談して考えたい"]},
-    {title:"どんな営業活動が合いそうですか？",caption:"経験ではなく希望で大丈夫です",options:["新しい顧客を開拓する","既存顧客を支援する","問い合わせに対応する","まだ分からない"]},
-    {title:"どんな評価を大切にしたいですか？",caption:"今の気持ちに近いものを選んでください",options:["成果が明確に評価される","行動も評価される","安定して積み上げられる","相談しながら考えたい"]},
-    {title:"希望する働き方に近いものは？",caption:"現時点の希望で大丈夫です",options:["近い職場で働きたい","メリハリをつけたい","時間の柔軟性を重視","特に決まっていない"]},
-    {title:"次のキャリアで優先したいことは？",caption:"一番近いものを選んでください",options:["収入を上げたい","成長できる環境","無理なく長く働きたい","自分に合う選択肢を知りたい"]},
+    {key:"career_concern",title:"今の仕事で『このままでいいのかな』と感じるのは、どんな点ですか？",caption:"一番近いものを選んでください",options:["仕事内容や自分との相性","成長や今後のキャリア","収入・待遇・働き方","人間関係・職場環境","まだはっきりしない／上記以外"]},
+    {key:"desired_timing",title:"転職・就職の希望時期はいつ頃ですか？",caption:"現時点の希望で大丈夫です",options:["1か月以内","1～3か月程度","3か月より先","まだ決めていない"]},
+    {key:"employment_type",title:"どのような働き方を希望していますか？",caption:"一番近いものを選んでください",options:["正社員","契約社員","アルバイト・パート","まだ決まっていない"]},
+    {key:"job_interest",title:"どんな仕事に興味がありますか？",caption:"当てはまるものを選んでください（複数選択可）",options:["人と関わりながら働く仕事","技術を身につけたり、ものを作る仕事","体を動かして取り組む仕事","その他の仕事","まだ決まっていない"],multiple:true},
     {key:"age_band",title:"あなたの年代を教えてください",caption:"当てはまるものを選んでください",options:["20代","30代","40代","50代","その他"]}
   ];
 
@@ -114,6 +113,7 @@
   const stepNumber = document.getElementById("stepNumber");
   const progressBar = document.getElementById("progressBar");
   const backButton = document.getElementById("backButton");
+  const multipleNextButton = document.getElementById("multipleNextButton");
   const answerSummary = document.getElementById("answerSummary");
   const lineButton = document.getElementById("lineButton");
 
@@ -148,7 +148,7 @@
   }
 
   function getOrCreateClickId(){
-    const key = "salesport_click_id";
+    const key = "careerport_click_id";
     try{
       const existing = sessionStorage.getItem(key);
       if(existing) return existing;
@@ -164,7 +164,7 @@
     if(window.crypto && typeof window.crypto.randomUUID === "function"){
       return window.crypto.randomUUID();
     }
-    return "sp_" + Date.now() + "_" + Math.random().toString(36).slice(2,12);
+    return "cp_" + Date.now() + "_" + Math.random().toString(36).slice(2,12);
   }
 
   function getCookie(name){
@@ -192,19 +192,47 @@
     stepNumber.textContent = (step + 1) + " / " + questions.length;
     progressBar.style.width = ((step + 1) / questions.length * 100) + "%";
     backButton.style.display = step > 0 ? "block" : "none";
+    multipleNextButton.style.display = q.multiple ? "block" : "none";
+    multipleNextButton.disabled = !Array.isArray(answers[step]) || answers[step].length === 0;
     grid.innerHTML = "";
     q.options.forEach(option => {
       const button = document.createElement("button");
       button.type = "button";
-      button.innerHTML = "<span>" + option + "</span><i>›</i>";
-      button.addEventListener("click", () => selectAnswer(option));
+      const isSelected = q.multiple && Array.isArray(answers[step]) && answers[step].includes(option);
+      if(isSelected) button.classList.add("selected");
+      button.innerHTML = "<span>" + option + "</span><i>" + (q.multiple ? (isSelected ? "✓" : "+") : "›") + "</i>";
+      button.addEventListener("click", () => q.multiple ? toggleMultipleAnswer(option) : selectAnswer(option));
       grid.appendChild(button);
     });
     questionBlock.style.animation = "none";
     requestAnimationFrame(() => { questionBlock.style.animation = "appear .28s ease both"; });
   }
 
-  function selectAnswer(answer){
+  function toggleMultipleAnswer(answer){
+    const selected = Array.isArray(answers[step]) ? answers[step].slice() : [];
+    const index = selected.indexOf(answer);
+    if(index >= 0){
+      selected.splice(index,1);
+    }else{
+      selected.push(answer);
+    }
+    answers[step] = selected;
+    renderQuestion();
+  }
+
+  function advanceMultipleAnswer(){
+    const selected = Array.isArray(answers[step]) ? answers[step] : [];
+    if(selected.length === 0) return;
+    recordAnswerEvent(selected.join("／"));
+    step++;
+    if(step < questions.length){
+      renderQuestion();
+    }else{
+      showResult();
+    }
+  }
+
+  function recordAnswerEvent(answer){
     const questionNumber = step + 1;
     if(!surveyStartedAt) surveyStartedAt = new Date().toISOString();
     if(!diagnosisStartEventSent){
@@ -218,6 +246,10 @@
         answer_value: answer
       });
     }
+  }
+
+  function selectAnswer(answer){
+    recordAnswerEvent(answer);
     answers[step] = answer;
     step++;
     if(step < questions.length){
@@ -232,7 +264,7 @@
     questionArea.style.display = "none";
     resultBlock.style.display = "block";
     answerSummary.innerHTML = "";
-    answers.forEach(answer => {
+    answers.flatMap(answer => Array.isArray(answer) ? answer : [answer]).forEach(answer => {
       const span = document.createElement("span");
       span.textContent = answer;
       answerSummary.appendChild(span);
@@ -240,7 +272,7 @@
 
     if(!diagnosisEventSent){
       diagnosisEventSent = true;
-      trackMetaCustom("SalesPortDiagnosisComplete", {question_count: questions.length});
+      trackMetaCustom("CareerPortDiagnosisComplete", {question_count: questions.length});
       trackGaEvent("diagnosis_complete", {question_count: questions.length});
     }
   }
@@ -248,7 +280,7 @@
   function buildCtaPayload(){
     const fbclid = query.get("fbclid") || "";
     const answerObject = {};
-    answers.forEach((answer,index) => { answerObject["q" + (index + 1)] = answer; });
+    answers.forEach((answer,index) => { answerObject["q" + (index + 1)] = Array.isArray(answer) ? answer.join("／") : answer; });
 
     return {
       type: "cta_touch",
@@ -269,7 +301,7 @@
       placement: query.get("placement") || "",
       surveyStartedAt: surveyStartedAt,
       surveyCompletedAt: surveyCompletedAt,
-      ageBand: answers[6] || "",
+      ageBand: answers[4] || "",
       answers: answerObject
     };
   }
@@ -282,7 +314,7 @@
       headers: {"Content-Type":"text/plain;charset=UTF-8"},
       body: JSON.stringify(payload)
     }).catch(error => {
-      console.error("SalesPort CTA save failed", error);
+      console.error("CareerPort CTA save failed", error);
     });
   }
 
@@ -292,6 +324,8 @@
       renderQuestion();
     }
   });
+
+  multipleNextButton.addEventListener("click", advanceMultipleAnswer);
 
   document.getElementById("restartButton").addEventListener("click", () => {
     step = 0;
@@ -311,7 +345,7 @@
     if(ctaSending) return;
     ctaSending = true;
 
-    trackMetaCustom("SalesPortLineCtaClick", {cta_location:"diagnosis_result_cta"});
+    trackMetaCustom("CareerPortLineCtaClick", {cta_location:"diagnosis_result_cta"});
     trackGaEvent("line_click", {cta_location:"diagnosis_result_cta"});
     sendCtaTouch(buildCtaPayload());
 
